@@ -1,0 +1,24 @@
+node_modules
+.next
+.git
+.github
+*.md
+.env
+.env.*
+!.env.example
+# admin-console 이 커밋하는 빌드타임 env — 이미지 빌드에 반드시 포함돼야 한다.
+# (next build 가 .env.production 을 읽어 NEXT_PUBLIC_* 를 번들에 구워 넣음)
+!.env.production
+Dockerfile
+.dockerignore
+coverage/
+.husky/
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

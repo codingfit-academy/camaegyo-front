@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────
+# docker-compose.dev.yml — 로컬 개발 환경 (풀스택)
+#
+# 사용:
+#   docker compose -f docker-compose.dev.yml up
+#     → postgres + Next dev 서버(3000)
+#     → 브라우저에서 http://localhost:3000 접속
+#
+# 또는 그냥 (더 빠름, 권장):
+#   cp .env.example .env && npm run dev
+#   (이 경우 postgres 는 따로 띄워야 합니다)
+# ─────────────────────────────────────────────────────────────
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    ports:
+      - "5432:5432"
+
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: mydb
+      DB_USER: myuser
+      DB_PASS: mypassword
+    command: sh -c "npm install && npm run dev"
