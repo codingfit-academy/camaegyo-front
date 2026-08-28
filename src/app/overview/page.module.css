@@ -1,0 +1,106 @@
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.heroTitle {
+  margin-top: 18px;
+  font-size: clamp(30px, 5vw, 52px);
+  color: var(--beige-50);
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heroTitle span {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 500;
+  color: var(--beige-200);
+}
+
+.overview {
+  background: rgba(251, 248, 242, 0.55);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--beige-200);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.cardTag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-500);
+}
+
+.card h3 {
+  font-size: 22px;
+}
+
+.card p {
+  font-size: 14.5px;
+  color: var(--text-sub);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.cardMore {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brick-900);
+}
+
+.calendarSection {
+  background: rgba(236, 224, 200, 0.6);
+}
+
+.noticeHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.noticeHead :global(.section-eyebrow),
+.noticeHead h2 {
+  text-align: left;
+}
+
+.gallerySection {
+  background: rgba(236, 224, 200, 0.6);
+}
+
+@media (max-width: 880px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .noticeHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

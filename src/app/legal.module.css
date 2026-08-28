@@ -1,0 +1,19 @@
+.doc {
+  max-width: 760px;
+}
+
+.doc p {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--text-main);
+  margin-bottom: 20px;
+}
+
+.doc h2 {
+  font-size: 18px;
+  margin: 36px 0 12px;
+}
+
+.doc h2:first-of-type {
+  margin-top: 8px;
+}

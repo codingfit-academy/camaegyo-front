@@ -1,0 +1,82 @@
+.heroTag {
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.heroTitle {
+  margin-top: 16px;
+  font-size: clamp(36px, 6vw, 60px);
+  color: var(--beige-50);
+}
+
+.heroTagline {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--beige-200);
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.introP {
+  margin-top: 18px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: var(--text-main);
+}
+
+.pointList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--cream);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.pointList li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--beige-200);
+}
+
+.pointList li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pointList strong {
+  font-size: 13px;
+  color: var(--gold-500);
+  letter-spacing: 0.04em;
+}
+
+.pointList span {
+  font-size: 14.5px;
+  color: var(--text-main);
+}
+
+.calendarSection {
+  background: rgba(236, 224, 200, 0.6);
+}
+
+.gallerySection {
+  background: rgba(236, 224, 200, 0.6);
+}
+
+@media (max-width: 880px) {
+  .introGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
