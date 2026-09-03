@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import Header from "@/components/Header";
 import HeroCarousel from "@/components/HeroCarousel";
 import BeforeAfterSlider, { type BeforeAfterImage } from "@/components/BeforeAfterSlider";
@@ -31,7 +33,7 @@ export default function GroupPageContent({
       <Header overlay />
       <ScrollPager />
 
-      <div className={styles.slidePane} data-snap-section>
+      <div className={`${styles.slidePane} ${styles.heroSlide}`} data-snap-section>
         {heroBeforeAfter ? (
           <BeforeAfterSlider
             before={heroBeforeAfter.before}
@@ -107,11 +109,16 @@ export default function GroupPageContent({
             <h2 className="section-title">{group.name} 활동 사진</h2>
           </div>
           <GalleryGrid
-            images={group.gallerySeeds.map((seed) => ({
+            images={group.gallerySeeds.slice(0, 6).map((seed) => ({
               src: placeholderImg(seed, 900, 700),
               alt: `${group.name} 활동 사진`,
             }))}
           />
+          <div className={styles.galleryMore}>
+            <Link href={`/groups/${group.slug}/gallery`} className="btn btn-outline">
+              활동 사진 더보기
+            </Link>
+          </div>
         </div>
       </section>
 

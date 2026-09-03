@@ -17,6 +17,31 @@
   justify-content: center;
 }
 
+@media (max-width: 880px) {
+  /* 모바일에서는 ScrollPager 를 꺼두기 때문에(별도 데스크톱 전용 기능) 100vh 강제가 필요 없다.
+     짧은 섹션(갤러리·단원 소개 등)이 화면 전체 높이로 늘어나면서 앞뒤로 큰 빈 여백이
+     생기던 문제를 해결한다 — 콘텐츠 높이에 맞춰 자연스럽게 줄어들게 한다. */
+  .slidePane {
+    height: auto;
+    overflow: visible;
+  }
+
+  /* 높이가 크게 줄어든 만큼 텍스트도 그만큼 압축해야 헤더/다음 섹션과 겹치지 않는다 */
+  .heroTag {
+    font-size: 10px;
+  }
+
+  .heroTitle {
+    margin-top: 4px;
+    font-size: clamp(20px, 7vw, 30px);
+  }
+
+  .heroTagline {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+}
+
 .heroTag {
   font-size: 13px;
   letter-spacing: 0.28em;
@@ -91,6 +116,12 @@
 
 .gallerySection {
   background: rgba(var(--panel-rgb), 0.65);
+}
+
+.galleryMore {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
 }
 
 @media (max-width: 880px) {

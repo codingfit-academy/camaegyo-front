@@ -34,7 +34,7 @@ const [index, setIndex] = useState(0);
   }, [slides.length, interval]);
 
   return (
-    <div className={styles.hero} style={{ height }}>
+    <div className={styles.hero} style={{ "--hero-h": height } as React.CSSProperties}>
       {slides.map((slide, i) => (
         <div key={slide.src} className={`${styles.slide} ${i === index ? styles.active : ""}`}>
           <Image

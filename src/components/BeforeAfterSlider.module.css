@@ -1,6 +1,7 @@
 .hero {
   position: relative;
   width: 100%;
+  height: var(--hero-h);
   overflow: hidden;
   background: var(--brick-900);
 }
@@ -123,5 +124,24 @@
   .handle {
     width: 38px;
     height: 38px;
+  }
+}
+
+@media (max-width: 880px) {
+  .hero {
+    /* 모바일에서는 화면을 꽉 채우는 100vh 대신 정사각형(1:1) 비율로 맞춰
+       세로 길이를 줄여서 히어로 하나 넘기는 데 스크롤이 너무 길어지지 않게 한다. */
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .content {
+    padding: calc(var(--header-h) + 6px) 20px 10px;
+  }
+
+  /* 높이가 얕아진 만큼 원형 핸들이 항상 제목 텍스트와 겹치게 되어 아예 숨긴다 —
+     선(line)만으로도 경계는 충분히 보이고, 화면 어디를 드래그해도 동작은 그대로다. */
+  .handle {
+    display: none;
   }
 }

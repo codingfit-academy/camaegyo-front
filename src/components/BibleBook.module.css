@@ -227,4 +227,27 @@
   .verseText {
     font-size: 15.5px;
   }
+
+  /* 좌우 버튼이 책 너비를 갉아먹지 않도록, 자리를 차지하지 않는 반투명 오버레이로 바꾼다 */
+  .row {
+    position: relative;
+  }
+
+  .navBtn {
+    position: absolute;
+    top: 50%;
+    z-index: 6;
+    transform: translateY(-50%);
+    background: rgba(255, 253, 248, 0.6);
+    border-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  .navBtn:first-child {
+    left: 6px;
+  }
+
+  .navBtn:last-child {
+    right: 6px;
+  }
 }

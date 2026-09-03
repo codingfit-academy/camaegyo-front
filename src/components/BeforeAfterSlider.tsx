@@ -75,7 +75,7 @@ export default function BeforeAfterSlider({
   };
 
   return (
-    <div className={styles.hero} style={{ height }}>
+    <div className={styles.hero} style={{ "--hero-h": height } as React.CSSProperties}>
       <div
         ref={frameRef}
         className={styles.frame}

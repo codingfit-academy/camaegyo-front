@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { ScheduleEvent } from "@/data/groups";
 import styles from "./EventCalendar.module.css";
@@ -23,6 +23,14 @@ export default function EventCalendar({
   const [year, setYear] = useState(Number(base.slice(0, 4)));
   const [month, setMonth] = useState(Number(base.slice(5, 7)) - 1); // 0-indexed
   const [selected, setSelected] = useState<string | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // 날짜(모바일에서는 점)를 누르면 아래 일정 목록의 해당 항목으로 스크롤해서 보여준다
+  useEffect(() => {
+    if (!selected) return;
+    const el = containerRef.current?.querySelector<HTMLElement>(`[data-event-date="${selected}"]`);
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [selected]);
 
   const eventsByDate = useMemo(() => {
     const map = new Map<string, ScheduleEvent[]>();
@@ -60,7 +68,7 @@ export default function EventCalendar({
     .sort((a, b) => a.date.localeCompare(b.date));
 
   return (
-    <div className={styles.calendar}>
+    <div className={styles.calendar} ref={containerRef}>
       <div className={styles.header}>
         <button type="button" onClick={() => goMonth(-1)} aria-label="이전 달" className={styles.navBtn}>‹</button>
         <h3>{year}년 {month + 1}월</h3>
@@ -96,6 +104,14 @@ export default function EventCalendar({
                 ))}
                 {dayEvents.length > 2 && <span className={styles.more}>+{dayEvents.length - 2}</span>}
               </span>
+
+              {dayEvents.length > 0 && (
+                <span className={styles.eventDots} aria-hidden="true">
+                  {dayEvents.slice(0, 4).map((_, i) => (
+                    <span key={i} className={styles.eventDot} />
+                  ))}
+                </span>
+              )}
             </button>
           );
         })}
@@ -106,7 +122,11 @@ export default function EventCalendar({
         {monthEvents.length === 0 && <p className={styles.empty}>등록된 일정이 없습니다.</p>}
         <ul>
           {monthEvents.map((ev, i) => (
-            <li key={i} className={ev.date === selected ? styles.listActive : ""}>
+            <li
+              key={i}
+              data-event-date={ev.date}
+              className={ev.date === selected ? styles.listActive : ""}
+            >
               <span className={styles.listDate}>
                 {Number(ev.date.slice(8, 10))}일 ({WEEKDAYS[new Date(ev.date).getDay()]})
               </span>

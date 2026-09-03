@@ -139,6 +139,20 @@
   padding-left: 2px;
 }
 
+/* 모바일 전용 — 셀에 글자 대신 점만 찍고, 아래 목록에서 내용을 보여준다 */
+.eventDots {
+  display: none;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.eventDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brick-800);
+}
+
 .list {
   margin-top: 30px;
   border-top: 1px solid var(--beige-200);
@@ -192,11 +206,24 @@
   }
 
   .cell, .cellBlank {
-    min-height: 76px;
+    min-height: 44px;
   }
 
-  .tag {
-    font-size: 9px;
+  /* 날짜 숫자와 점을 칸 정중앙에 모은다 */
+  .cell {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* 글자 태그 대신 점만 보여주고, 상세 내용은 아래 목록에서 확인한다 */
+  .tags {
+    display: none;
+  }
+
+  .eventDots {
+    display: flex;
+    justify-content: center;
   }
 
   .listDate {

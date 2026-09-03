@@ -1,6 +1,7 @@
 .hero {
   position: relative;
   width: 100%;
+  height: var(--hero-h);
   overflow: hidden;
   background: var(--brick-900);
 }
@@ -76,9 +77,22 @@
   letter-spacing: 0.02em;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 880px) {
+  .hero {
+    /* 모바일에서는 화면을 꽉 채우는 100vh 대신 정사각형(1:1) 비율로 맞춰
+       세로 길이를 줄여서 히어로 하나 넘기는 데 스크롤이 너무 길어지지 않게 한다. */
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .content {
+    padding: calc(var(--header-h) + 6px) 20px 10px;
+  }
+
+  /* 높이가 얕아진 만큼 캡션·점 인디케이터까지 넣으면 제목과 겹친다 —
+     둘 다 부가 정보라 좁은 화면에서는 숨기고 제목/부제만 남긴다. */
+  .dots,
   .caption {
-    left: 16px;
-    bottom: 48px;
+    display: none;
   }
 }
