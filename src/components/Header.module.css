@@ -5,17 +5,20 @@
   right: 0;
   z-index: 200;
   height: var(--header-h);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  color: var(--brick-900);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .transparent {
-  background: linear-gradient(to bottom, rgba(var(--brick-900-rgb), 0.55), rgba(var(--brick-900-rgb), 0));
-  color: var(--beige-50);
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .solid {
-  background: var(--brick-900);
-  color: var(--beige-100);
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: var(--shadow-soft);
 }
 
@@ -104,14 +107,16 @@
 
   .mobileMenu {
     display: block;
-    background: var(--brick-900);
-    color: var(--beige-100);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--brick-900);
     padding: 8px 24px 20px;
   }
 
   .mobileGroup {
     padding: 12px 0;
-    border-bottom: 1px solid rgba(245, 238, 224, 0.12);
+    border-bottom: 1px solid rgba(var(--brick-900-rgb), 0.12);
   }
 
   .mobileGroup > a {

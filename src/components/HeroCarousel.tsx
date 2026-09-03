@@ -42,6 +42,7 @@ const [index, setIndex] = useState(0);
             alt={slide.alt}
             fill
             sizes="100vw"
+            quality={95}
             priority={priority && i === 0}
             className={styles.img}
           />

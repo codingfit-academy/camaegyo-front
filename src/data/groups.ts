@@ -24,7 +24,7 @@ export interface GroupData {
     paragraphs: string[];
     points: { title: string; desc: string }[];
   };
-  bibleVerse: { text: string; reference: string };
+  bibleVerses: { text: string; reference: string; photoSeed: string }[];
   schedule: ScheduleEvent[];
   gallerySeeds: string[];
   members: Member[];
@@ -56,10 +56,23 @@ export const groups: Record<GroupSlug, GroupData> = {
         { title: "모집 대상", desc: "화음에 관심 있는 본당 신자 누구나 환영" },
       ],
     },
-    bibleVerse: {
-      text: "새 노래로 주님을 찬양하여라, 그지없이 아름답게 찬양하여라.",
-      reference: "시편 33장 3절",
-    },
+    bibleVerses: [
+      {
+        text: "새 노래로 주님을 찬양하여라, 그지없이 아름답게 찬양하여라.",
+        reference: "시편 33장 3절",
+        photoSeed: "choir-word-1",
+      },
+      {
+        text: "어서 와 주님께 환호성 올리세, 우리 구원의 반석께 환성을 올리세.",
+        reference: "시편 95장 1절",
+        photoSeed: "choir-word-2",
+      },
+      {
+        text: "시편과 찬미가와 영적인 노래로 감사하는 마음을 담아 하느님을 찬양하십시오.",
+        reference: "콜로새서 3장 16절",
+        photoSeed: "choir-word-3",
+      },
+    ],
     schedule: [
       { date: "2026-08-02", title: "주일 대미사 성가 봉헌" },
       { date: "2026-08-09", title: "주일 대미사 성가 봉헌" },
@@ -113,10 +126,23 @@ export const groups: Record<GroupSlug, GroupData> = {
         { title: "모집 대상", desc: "악기 연주 및 보컬에 관심 있는 청년·청소년" },
       ],
     },
-    bibleVerse: {
-      text: "언제나 주님 안에서 기뻐하십시오. 다시 말합니다. 기뻐하십시오.",
-      reference: "필리피서 4장 4절",
-    },
+    bibleVerses: [
+      {
+        text: "언제나 주님 안에서 기뻐하십시오. 다시 말합니다. 기뻐하십시오.",
+        reference: "필리피서 4장 4절",
+        photoSeed: "praise-word-1",
+      },
+      {
+        text: "기쁨으로 주님을 섬기고 환호하며 그 앞으로 나아가라.",
+        reference: "시편 100장 2절",
+        photoSeed: "praise-word-2",
+      },
+      {
+        text: "시편과 찬미가와 영적인 노래로 서로 화답하고, 마음으로 노래하며 주님을 찬양하십시오.",
+        reference: "에페소서 5장 19절",
+        photoSeed: "praise-word-3",
+      },
+    ],
     schedule: [
       { date: "2026-08-02", title: "청년 미사 찬양 인도" },
       { date: "2026-08-08", title: "청소년 여름 캠프 (1박 2일)" },
@@ -169,10 +195,23 @@ export const groups: Record<GroupSlug, GroupData> = {
         { title: "모집 대상", desc: "초등학교 3학년 ~ 고등학생 본당 신자" },
       ],
     },
-    bibleVerse: {
-      text: "너희 가운데에서 첫째가 되려는 사람은 모든 이의 종이 되어야 한다.",
-      reference: "마르코 복음 10장 44절",
-    },
+    bibleVerses: [
+      {
+        text: "너희 가운데에서 첫째가 되려는 사람은 모든 이의 종이 되어야 한다.",
+        reference: "마르코 복음 10장 44절",
+        photoSeed: "servers-word-1",
+      },
+      {
+        text: "너희가 내 형제 중에 가장 작은 이 하나에게 해 준 것이 바로 나에게 해 준 것이다.",
+        reference: "마태오 복음 25장 40절",
+        photoSeed: "servers-word-2",
+      },
+      {
+        text: "말씀하십시오, 주님. 종이 듣고 있습니다.",
+        reference: "사무엘기 상권 3장 10절",
+        photoSeed: "servers-word-3",
+      },
+    ],
     schedule: [
       { date: "2026-08-01", title: "복사단 정기 교육" },
       { date: "2026-08-02", title: "주일 미사 복사 봉사" },

@@ -1,3 +1,22 @@
+/*
+ * 한 화면 = 한 섹션. 조금만 스크롤해도 ScrollPager 가 다음 슬라이드로 즉시 이동시킨다.
+ * 캘린더·갤러리처럼 화면보다 긴 섹션은 overflow-y:auto 로 내부 스크롤을 허용해서
+ * 페이지 넘기기 전에 내용을 끝까지 볼 수 있게 한다 (ScrollPager 가 가장자리 도달을 감지).
+ */
+.slidePane {
+  height: 100vh;
+  overflow-y: auto;
+  /* CSS scroll-snap 은 쓰지 않는다 — 마지막 섹션 뒤 푸터로 못 빠져나가는 문제가 있었다.
+     scroll-margin-top 만 남겨서 ScrollPager 의 scrollIntoView 가 고정 헤더를 피해 정착하게 한다. */
+  scroll-margin-top: var(--header-h);
+}
+
+.slidePaneCenter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .heroTag {
   font-size: 13px;
   letter-spacing: 0.28em;
@@ -67,11 +86,11 @@
 }
 
 .calendarSection {
-  background: rgba(236, 224, 200, 0.6);
+  background: rgba(var(--panel-rgb), 0.65);
 }
 
 .gallerySection {
-  background: rgba(236, 224, 200, 0.6);
+  background: rgba(var(--panel-rgb), 0.65);
 }
 
 @media (max-width: 880px) {

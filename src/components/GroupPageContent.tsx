@@ -1,33 +1,65 @@
 import Header from "@/components/Header";
 import HeroCarousel from "@/components/HeroCarousel";
+import BeforeAfterSlider, { type BeforeAfterImage } from "@/components/BeforeAfterSlider";
 import EventCalendar from "@/components/EventCalendar";
-import BibleVerse from "@/components/BibleVerse";
+import BibleBook from "@/components/BibleBook";
 import GalleryGrid from "@/components/GalleryGrid";
 import MemberScroll from "@/components/MemberScroll";
+import ScrollPager from "@/components/ScrollPager";
 import type { GroupData } from "@/data/groups";
 import { placeholderImg } from "@/lib/placeholder";
 import styles from "./GroupPageContent.module.css";
 
-export default function GroupPageContent({ group }: { group: GroupData }) {
+export default function GroupPageContent({
+  group,
+  heroBeforeAfter,
+}: {
+  group: GroupData;
+  /** 지정하면 상단 히어로가 자동 캐러셀 대신 비포/애프터 비교 슬라이더로 렌더링됩니다. */
+  heroBeforeAfter?: { before: BeforeAfterImage; after: BeforeAfterImage; initial?: number };
+}) {
+  const heroText = (
+    <>
+      <span className={styles.heroTag}>{group.nameEn}</span>
+      <h1 className={styles.heroTitle}>{group.name}</h1>
+      <p className={styles.heroTagline}>{group.tagline}</p>
+    </>
+  );
+
   return (
     <>
       <Header overlay />
+      <ScrollPager />
 
-      <HeroCarousel
-        slides={group.heroImages.map((img) => ({
-          src: placeholderImg(img.seed, 1920, 1080),
-          alt: `${group.name} - ${img.caption}`,
-          caption: img.caption,
-        }))}
-        height="86vh"
-        priority
-      >
-        <span className={styles.heroTag}>{group.nameEn}</span>
-        <h1 className={styles.heroTitle}>{group.name}</h1>
-        <p className={styles.heroTagline}>{group.tagline}</p>
-      </HeroCarousel>
+      <div className={styles.slidePane} data-snap-section>
+        {heroBeforeAfter ? (
+          <BeforeAfterSlider
+            before={heroBeforeAfter.before}
+            after={heroBeforeAfter.after}
+            initial={heroBeforeAfter.initial}
+            height="100vh"
+            priority
+            beforeLabel=""
+            afterLabel=""
+          >
+            {heroText}
+          </BeforeAfterSlider>
+        ) : (
+          <HeroCarousel
+            slides={group.heroImages.map((img) => ({
+              src: placeholderImg(img.seed, 1920, 1080),
+              alt: `${group.name} - ${img.caption}`,
+              caption: img.caption,
+            }))}
+            height="100vh"
+            priority
+          >
+            {heroText}
+          </HeroCarousel>
+        )}
+      </div>
 
-      <section className="section">
+      <section className={`section ${styles.slidePane} ${styles.slidePaneCenter}`} data-snap-section>
         <div className={`container ${styles.introGrid}`}>
           <div>
             <span className="section-eyebrow">About</span>
@@ -48,7 +80,7 @@ export default function GroupPageContent({ group }: { group: GroupData }) {
         </div>
       </section>
 
-      <section className={`section ${styles.calendarSection}`}>
+      <section className={`section ${styles.calendarSection} ${styles.slidePane}`} data-snap-section>
         <div className="container">
           <div className="section-head">
             <span className="section-eyebrow">Schedule</span>
@@ -58,13 +90,17 @@ export default function GroupPageContent({ group }: { group: GroupData }) {
         </div>
       </section>
 
-      <section className="section">
+      <section className={`section ${styles.slidePane} ${styles.slidePaneCenter}`} data-snap-section>
         <div className="container">
-          <BibleVerse text={group.bibleVerse.text} reference={group.bibleVerse.reference} />
+          <div className="section-head">
+            <span className="section-eyebrow">Today&apos;s Word</span>
+            <h2 className="section-title">오늘의 말씀</h2>
+          </div>
+          <BibleBook verses={group.bibleVerses} groupName={group.name} />
         </div>
       </section>
 
-      <section className={`section ${styles.gallerySection}`}>
+      <section className={`section ${styles.gallerySection} ${styles.slidePane}`} data-snap-section>
         <div className="container">
           <div className="section-head">
             <span className="section-eyebrow">Gallery</span>
@@ -79,7 +115,7 @@ export default function GroupPageContent({ group }: { group: GroupData }) {
         </div>
       </section>
 
-      <section className="section">
+      <section className={`section ${styles.slidePane} ${styles.slidePaneCenter}`} data-snap-section>
         <div className="container">
           <div className="section-head">
             <span className="section-eyebrow">Members</span>

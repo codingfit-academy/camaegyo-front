@@ -3,8 +3,8 @@ import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 
 import Footer from "@/components/Footer";
 import FloatingQuickMenu from "@/components/FloatingQuickMenu";
-import CanvasBackgroundProvider from "@/components/CanvasBackgroundProvider";
-import CanvasModeSwitcher from "@/components/CanvasModeSwitcher";
+import CanvasBackground from "@/components/CanvasBackground";
+import CursorTrail from "@/components/CursorTrail";
 import "./globals.css";
 
 const notoSans = Noto_Sans_KR({
@@ -33,12 +33,11 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${notoSans.variable} ${notoSerif.variable}`}>
       <body>
-        <CanvasBackgroundProvider>
-          {children}
-          <Footer />
-          <FloatingQuickMenu />
-          <CanvasModeSwitcher />
-        </CanvasBackgroundProvider>
+        <CanvasBackground />
+        {children}
+        <Footer />
+        <FloatingQuickMenu />
+        <CursorTrail />
       </body>
     </html>
   );

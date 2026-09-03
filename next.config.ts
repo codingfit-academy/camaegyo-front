@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   images: {
     // 실제 사진 자산으로 교체 전까지 사용하는 샘플 이미지 출처
     remotePatterns: [{ protocol: "https", hostname: "picsum.photos" }],
+    // 히어로 이미지는 화질 저하가 눈에 띄어 기본값(75)보다 높은 품질을 허용
+    qualities: [75, 95],
   },
 };
 

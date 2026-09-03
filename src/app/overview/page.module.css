@@ -23,7 +23,7 @@
 }
 
 .overview {
-  background: rgba(251, 248, 242, 0.55);
+  background: rgba(var(--panel-rgb), 0.45);
 }
 
 .cards {
@@ -74,7 +74,7 @@
 }
 
 .calendarSection {
-  background: rgba(236, 224, 200, 0.6);
+  background: rgba(var(--panel-rgb), 0.65);
 }
 
 .noticeHead {
@@ -91,7 +91,7 @@
 }
 
 .gallerySection {
-  background: rgba(236, 224, 200, 0.6);
+  background: rgba(var(--panel-rgb), 0.65);
 }
 
 @media (max-width: 880px) {
