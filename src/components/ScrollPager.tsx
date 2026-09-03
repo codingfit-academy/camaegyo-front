@@ -5,6 +5,9 @@ import { useEffect, useRef } from "react";
 const SELECTOR = "[data-snap-section]";
 const LOCK_MS = 700;
 const IGNORE_TAGS = ["INPUT", "TEXTAREA", "BUTTON", "A", "SELECT"];
+// 모바일에서는 손가락 스와이프와 겹쳐 스크롤이 이상하게 튀는 느낌이 들어서
+// 이 너비 아래에서는 페이지 넘기기 자체를 켜지 않는다 (헤더 모바일 메뉴 기준과 동일).
+const DESKTOP_QUERY = "(min-width: 881px)";
 
 /**
  * 스크롤을 조금만 내려도 다음 섹션으로 즉시 이동하는 "페이지 넘기기" 스크롤.
@@ -92,16 +95,39 @@ export default function ScrollPager() {
       if (handleDirection(direction, e.target)) e.preventDefault();
     };
 
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKeyDown);
+    const attach = () => {
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+      window.addEventListener("keydown", onKeyDown);
+    };
 
-    return () => {
+    const detach = () => {
+      locked.current = false;
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKeyDown);
+    };
+
+    // 데스크톱 폭일 때만 켜고, 모바일 폭으로 바뀌면(창 크기 조절·기기 회전) 바로 끈다
+    const mql = window.matchMedia(DESKTOP_QUERY);
+    let attached = false;
+    const sync = () => {
+      if (mql.matches && !attached) {
+        attach();
+        attached = true;
+      } else if (!mql.matches && attached) {
+        detach();
+        attached = false;
+      }
+    };
+    sync();
+    mql.addEventListener("change", sync);
+
+    return () => {
+      mql.removeEventListener("change", sync);
+      if (attached) detach();
     };
   }, []);
 
