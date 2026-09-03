@@ -29,7 +29,7 @@ export default function Footer() {
               <span aria-hidden="true">|</span>
               <Link href="/terms">이용약관</Link>
             </div>
-            <p className={styles.copyright}>Copyright © 매교동 성당. All rights reserved.</p>
+            <p className={styles.copyright}>Copyright © 매교동 성당 / 김태인(매교초) / 코딩핏학원. All rights reserved.</p>
           </div>
         </div>
       </div>
